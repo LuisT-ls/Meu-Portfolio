@@ -225,7 +225,7 @@ export function Hero() {
               <span className="hidden font-mono text-xs text-content-muted sm:inline">LUÍS TEIXEIRA</span>
             </motion.div>
 
-            <motion.h1 variants={revealItem} className="mt-6 max-w-2xl text-4xl font-bold leading-[1.05] tracking-display text-content sm:text-5xl lg:text-6xl">
+            <motion.h1 variants={revealItem} className="mt-6 max-w-2xl text-4xl font-bold leading-[1.05] tracking-display text-content sm:text-5xl lg:text-5xl xl:text-[3.5rem] 2xl:text-6xl">
               Transformo problemas complexos em produtos digitais{' '}
               <AnimatePresence mode="wait" initial={false}>
                 <motion.span
@@ -302,7 +302,7 @@ export function Hero() {
             </motion.div>
           </div>
 
-          <motion.div variants={revealItem} className="xl:justify-self-end xl:pt-56">
+          <motion.div variants={revealItem} className="xl:justify-self-end xl:pt-24">
             <StudioCanvas intent={activeIntent} reduceMotion={reduceMotion} />
           </motion.div>
         </motion.div>

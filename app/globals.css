@@ -360,8 +360,9 @@
     max-width: 68ch;   /* Medida ideal: 55–75 caracteres por linha */
   }
 
-  /* Links */
-  a {
+  /* Links sem classes recebem o estilo padrão. Links de componentes
+     usam utilities explícitas para manter o contraste de cada variante. */
+  a:not([class]) {
     color: hsl(var(--brand));
     text-decoration-color: hsl(var(--brand-muted));
     text-underline-offset: 0.2em;
@@ -370,7 +371,7 @@
       text-decoration-color var(--dur-fast) var(--ease-out-quart);
   }
 
-  a:hover {
+  a:not([class]):hover {
     color: hsl(var(--brand-hover));
     text-decoration-color: hsl(var(--brand));
   }

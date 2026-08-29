@@ -12,6 +12,12 @@ export const metadata: Metadata = {
   },
 }
 
+const expectationSteps = [
+  ['01', 'Contexto', 'Entendemos o problema e o resultado desejado.'],
+  ['02', 'Direção', 'Identificamos uma abordagem técnica possível.'],
+  ['03', 'Próximo passo', 'Combinamos escopo, prazo e forma de avançar.'],
+] as const
+
 export default function SchedulePage() {
   return (
     <>
@@ -80,20 +86,32 @@ export default function SchedulePage() {
             </Link>
           </div>
 
-          <section className="mt-8 rounded-3xl border border-line bg-surface p-5 sm:mt-10 sm:p-9">
-            <h2 className="text-2xl font-bold text-content">O que esperar</h2>
-            <div className="mt-6 grid gap-5 sm:grid-cols-3">
-              {[
-                ['01', 'Contexto', 'Entendemos o problema e o resultado desejado.'],
-                ['02', 'Direção', 'Identificamos uma abordagem técnica possível.'],
-                ['03', 'Próximo passo', 'Combinamos escopo, prazo e forma de avançar.'],
-              ].map(([number, title, description]) => (
-                <div key={number}>
-                  <span className="text-sm font-bold text-brand">{number}</span>
-                  <h3 className="mt-2 font-bold text-content">{title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-content-secondary">{description}</p>
-                </div>
-              ))}
+          <section className="relative mt-12 border-y border-line py-8 sm:mt-14 sm:py-10">
+            <div className="grid gap-8 lg:grid-cols-[minmax(11rem,0.62fr)_minmax(0,1.38fr)] lg:items-start lg:gap-10">
+              <div>
+                <span className="text-[0.65rem] font-bold uppercase tracking-[0.2em] text-brand">Uma conversa em 03 passos</span>
+                <h2 className="mt-3 text-2xl font-bold tracking-tight text-content sm:text-3xl">O que esperar</h2>
+                <p className="mt-3 max-w-xs text-sm leading-relaxed text-content-secondary">
+                  Clareza desde o primeiro contato, sem reunião desnecessária ou complicação.
+                </p>
+              </div>
+
+              <ol className="relative grid gap-3 sm:grid-cols-3 sm:gap-4">
+                {expectationSteps.map(([number, title, description]) => (
+                  <li key={number} className="group relative z-10">
+                    <div className="h-full rounded-2xl border border-line bg-surface/50 p-4 transition-all duration-300 hover:-translate-y-1 hover:border-brand/50 hover:bg-surface hover:shadow-md">
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="flex h-8 w-8 items-center justify-center rounded-full border border-brand/30 bg-brand/10 font-mono text-xs font-bold text-brand transition-colors duration-300 group-hover:bg-brand group-hover:text-content-on-brand">
+                          {number}
+                        </span>
+                        <i className="fas fa-arrow-up-right-from-square text-[0.65rem] text-content-muted opacity-0 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand group-hover:opacity-100" aria-hidden="true" />
+                      </div>
+                      <h3 className="mt-5 text-lg font-bold leading-tight text-content">{title}</h3>
+                      <p className="mt-2 text-sm leading-relaxed text-content-secondary">{description}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
             </div>
           </section>
         </div>

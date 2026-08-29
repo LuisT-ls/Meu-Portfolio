@@ -14,13 +14,30 @@ const filters = [
   { label: 'Dados', value: 'data' },
 ]
 
+const INITIAL_PROJECT_LIMIT = 4
+const FEATURED_PROJECT_EXCLUDED_SLUGS = new Set([
+  'delivery-saas',
+  'sistema-venda-ingressos',
+])
+const featuredProjects = projects.filter(
+  (project) => !FEATURED_PROJECT_EXCLUDED_SLUGS.has(project.slug)
+)
 
-function ProjectCard({ project }: { project: Project }) {
+
+function ProjectCard({
+  project,
+  isMobileOverflow,
+  showOverflowOnMobile,
+}: {
+  project: Project
+  isMobileOverflow: boolean
+  showOverflowOnMobile: boolean
+}) {
   return (
     <motion.div
       variants={revealItem}
       layout
-      className="glass-panel group flex flex-col rounded-2xl border border-line p-5 transition-all duration-300 hover:border-brand/30 sm:p-6"
+      className={`glass-panel group flex flex-col rounded-2xl border border-line p-5 transition-all duration-300 hover:border-brand/30 sm:p-6 ${isMobileOverflow && !showOverflowOnMobile ? 'hidden sm:flex' : ''}`}
     >
       <div className="flex items-start justify-between mb-4">
         <div>
@@ -32,22 +49,24 @@ function ProjectCard({ project }: { project: Project }) {
           </span>
         </div>
         <div className="flex items-center gap-2">
-          <a
-            href={project.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-2 text-content-muted hover:text-content transition-colors focus-visible:ring-2 focus-visible:ring-brand/40 rounded"
-            aria-label={`Ver código de ${project.title} no GitHub`}
-          >
-            <i className="fab fa-github text-lg" aria-hidden="true"></i>
-          </a>
+          {project.github && (
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-2 text-content-muted hover:text-content transition-colors focus-visible:ring-2 focus-visible:ring-brand/40 rounded"
+              aria-label={`Ver código de ${project.title} no GitHub`}
+            >
+              <i className="fab fa-github text-lg" aria-hidden="true"></i>
+            </a>
+          )}
           {project.demo && (
             <a
               href={project.demo}
               target="_blank"
               rel="noopener noreferrer"
               className="p-2 text-content-muted hover:text-brand transition-colors focus-visible:ring-2 focus-visible:ring-brand/40 rounded"
-              aria-label={`Ver demo de ${project.title}`}
+              aria-label={`${project.demoLabel ?? 'Ver demo'} de ${project.title}`}
             >
               <i className="fas fa-external-link-alt text-sm" aria-hidden="true"></i>
             </a>
@@ -86,15 +105,17 @@ function ProjectCard({ project }: { project: Project }) {
           <i className="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
           Ver case
         </Link>
-        <a
-          href={project.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 text-sm font-bold text-content-secondary hover:text-content focus-visible:ring-2 focus-visible:ring-brand/40 rounded"
-        >
-          <i className="fab fa-github" aria-hidden="true"></i>
-          Ver código
-        </a>
+        {project.github && (
+          <a
+            href={project.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 text-sm font-bold text-content-secondary hover:text-content focus-visible:ring-2 focus-visible:ring-brand/40 rounded"
+          >
+            <i className="fab fa-github" aria-hidden="true"></i>
+            Ver código
+          </a>
+        )}
         {project.demo && (
           <a
             href={project.demo}
@@ -103,7 +124,7 @@ function ProjectCard({ project }: { project: Project }) {
             className="inline-flex items-center gap-2 text-sm font-bold text-content-secondary hover:text-content focus-visible:ring-2 focus-visible:ring-brand/40 rounded"
           >
             <i className="fas fa-external-link-alt" aria-hidden="true"></i>
-            Ver demo
+            {project.demoLabel ?? 'Ver demo'}
           </a>
         )}
       </div>
@@ -113,10 +134,17 @@ function ProjectCard({ project }: { project: Project }) {
 
 export function Projetos() {
   const [activeFilter, setActiveFilter] = useState<string>('all')
+  const [isExpanded, setIsExpanded] = useState(false)
 
   const filtered = activeFilter === 'all'
-    ? projects
-    : projects.filter((p) => p.category === activeFilter)
+    ? featuredProjects
+    : featuredProjects.filter((p) => p.category === activeFilter)
+  const hasMoreProjects = filtered.length > INITIAL_PROJECT_LIMIT
+
+  const handleFilterChange = (value: string) => {
+    setActiveFilter(value)
+    setIsExpanded(false)
+  }
 
   return (
     <section
@@ -141,7 +169,7 @@ export function Projetos() {
           {filters.map((f) => (
             <button
               key={f.value}
-              onClick={() => setActiveFilter(f.value)}
+              onClick={() => handleFilterChange(f.value)}
               aria-pressed={activeFilter === f.value}
               className={`px-5 py-2 rounded-full text-sm font-semibold transition-all duration-200 focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas ${
                 activeFilter === f.value
@@ -160,18 +188,46 @@ export function Projetos() {
 
         <AnimatePresence mode="wait">
           <motion.div
-            key={activeFilter}
+            key={`${activeFilter}-${isExpanded ? 'expanded' : 'collapsed'}`}
             id="projects-grid"
             variants={staggerContainer}
             initial="initial"
             animate="animate"
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
           >
-            {filtered.map((project) => (
-              <ProjectCard key={project.title} project={project} />
+            {filtered.map((project, index) => (
+              <ProjectCard
+                key={project.title}
+                project={project}
+                isMobileOverflow={index >= INITIAL_PROJECT_LIMIT}
+                showOverflowOnMobile={isExpanded}
+              />
             ))}
           </motion.div>
         </AnimatePresence>
+
+        {hasMoreProjects && (
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="mt-8 flex justify-center sm:hidden"
+          >
+            <button
+              type="button"
+              onClick={() => setIsExpanded((expanded) => !expanded)}
+              aria-expanded={isExpanded}
+              aria-controls="projects-grid"
+              className="group inline-flex items-center gap-2 rounded-full border border-line bg-surface px-5 py-3 text-sm font-semibold text-content-secondary transition-all duration-200 hover:border-brand/50 hover:bg-surface-raised hover:text-content focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+            >
+              {isExpanded ? 'Mostrar menos' : 'Ver mais projetos'}
+              <i
+                className={`fas fa-arrow-down text-xs transition-transform duration-200 ${isExpanded ? 'rotate-180' : 'group-hover:translate-y-0.5'}`}
+                aria-hidden="true"
+              />
+            </button>
+          </motion.div>
+        )}
 
         <motion.div
           initial={{ opacity: 0 }}

@@ -69,15 +69,17 @@ export default async function ProjectCaseStudy({ params }: ProjectPageProps) {
               {project.description}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-brand px-5 py-3 font-bold text-content-on-brand transition-colors hover:bg-brand-hover focus-visible:ring-2 focus-visible:ring-brand/40"
-              >
-                <i className="fab fa-github" aria-hidden="true"></i>
-                Ver código
-              </a>
+              {project.github && (
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-brand px-5 py-3 font-bold text-content-on-brand transition-colors hover:bg-brand-hover focus-visible:ring-2 focus-visible:ring-brand/40"
+                >
+                  <i className="fab fa-github" aria-hidden="true"></i>
+                  Ver código
+                </a>
+              )}
               {project.demo && (
                 <a
                   href={project.demo}
@@ -86,7 +88,7 @@ export default async function ProjectCaseStudy({ params }: ProjectPageProps) {
                   className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-5 py-3 font-bold text-content transition-colors hover:bg-surface-raised focus-visible:ring-2 focus-visible:ring-brand/40"
                 >
                   <i className="fas fa-external-link-alt" aria-hidden="true"></i>
-                  Ver demonstração
+                  {project.demoLabel ?? 'Ver demonstração'}
                 </a>
               )}
             </div>

@@ -3,7 +3,6 @@
 import { motion, AnimatePresence } from 'framer-motion'
 import { revealItem, staggerContainer } from '@/lib/animations'
 import { useContactForm } from '@/hooks/use-contact-form'
-import { SectionHeading } from '@/components/ui/section-heading'
 import { IconBadge } from '@/components/ui/icon-badge'
 import Link from 'next/link'
 import { cn } from '@/lib/utils'
@@ -12,6 +11,39 @@ import {
   projectTypeOptions,
   timelineOptions,
 } from '@/lib/validations/contact'
+
+const contactChannels = [
+  {
+    prefix: 'fas',
+    icon: 'fa-envelope',
+    title: 'E-mail',
+    value: 'luist_ls@outlook.pt',
+    href: 'mailto:luist_ls@outlook.pt',
+    action: 'Enviar e-mail',
+  },
+  {
+    prefix: 'fab',
+    icon: 'fa-whatsapp',
+    title: 'WhatsApp',
+    value: '+55 71 99332-2305',
+    href: 'https://wa.me/5571993322305',
+    action: 'Conversar agora',
+  },
+  {
+    prefix: 'fab',
+    icon: 'fa-linkedin',
+    title: 'LinkedIn',
+    value: 'luis-tei',
+    href: 'https://www.linkedin.com/in/luis-tei',
+    action: 'Ver perfil',
+  },
+] as const
+
+const contactSteps = [
+  { number: '01', text: 'Você envia o contexto.' },
+  { number: '02', text: 'Eu leio e respondo com atenção.' },
+  { number: '03', text: 'A gente marca o próximo passo.' },
+] as const
 
 export function Contato() {
   const {
@@ -32,80 +64,121 @@ export function Contato() {
   return (
     <section
       id="contato"
-      className="relative bg-transparent px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24"
+      className="relative overflow-hidden bg-transparent px-4 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-32"
     >
       <div className="container mx-auto">
-        <SectionHeading
-          title="Entre em Contato"
-          subtitle="Tem um projeto em mente ou apenas quer dizer oi? Sinta-se à vontade para me mandar uma mensagem!"
-        />
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.5 }}
+          className="mx-auto mb-10 max-w-6xl sm:mb-14"
+        >
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[0.65rem] font-bold uppercase tracking-[0.22em] text-content-muted">
+            <span className="inline-flex items-center gap-2 text-brand">
+              <span className="h-2 w-2 rounded-full bg-ok shadow-[0_0_0_4px_hsl(var(--ok)/0.12)]" />
+              Entre em contato
+            </span>
+            <span aria-hidden="true">/</span>
+            <span>Vamos começar uma conversa</span>
+          </div>
 
-        <div className="grid grid-cols-1 items-start gap-8 xl:grid-cols-12 xl:gap-12">
+          <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(18rem,0.85fr)] lg:items-end lg:gap-12">
+            <h2 className="max-w-3xl text-4xl font-bold leading-[0.98] tracking-[-0.04em] text-content sm:text-5xl lg:text-6xl">
+              Vamos conversar sobre o próximo passo.
+            </h2>
+            <p className="max-w-md text-base leading-relaxed text-content-secondary sm:text-lg">
+              Tem um projeto em mente ou apenas quer dizer oi? Escolha o canal que for mais confortável ou conte tudo pelo formulário.
+            </p>
+          </div>
+        </motion.div>
+
+        <div className="mx-auto grid max-w-6xl grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(16rem,0.75fr)_minmax(0,1.25fr)] lg:gap-10 xl:gap-16">
           <motion.div
             variants={staggerContainer}
             initial="initial"
             whileInView="animate"
             viewport={{ once: true }}
-            className="space-y-5 xl:col-span-5 xl:space-y-6"
+            className="flex flex-col gap-6 lg:pt-2"
           >
-            {[
-              {
-                prefix: 'fas',
-                icon: 'fa-envelope',
-                title: 'E-mail',
-                value: 'luist_ls@outlook.pt',
-                href: 'mailto:luist_ls@outlook.pt',
-                label: 'Enviar E-mail'
-              },
-              {
-                prefix: 'fab',
-                icon: 'fa-whatsapp',
-                title: 'WhatsApp',
-                value: '+55 71 99332-2305',
-                href: 'https://wa.me/5571993322305',
-                label: 'Enviar Mensagem'
-              },
-              {
-                prefix: 'fab',
-                icon: 'fa-linkedin',
-                title: 'LinkedIn',
-                value: 'luis-tei',
-                href: 'https://www.linkedin.com/in/luis-tei',
-                label: 'Conectar'
-              }
-            ].map((info, i) => (
-              <motion.div
-                key={i}
-                variants={revealItem}
-                className="glass-panel group flex items-start gap-4 rounded-2xl border border-line p-5 transition-all hover:border-brand/30 sm:items-center sm:gap-6 sm:p-6"
-              >
-                <IconBadge
-                  icon={`${info.prefix} ${info.icon}`}
-                  size="lg"
-                  className="group-hover:scale-110 transition-transform"
-                />
-                <div className="flex-1">
-                  <h3 className="font-bold text-lg">{info.title}</h3>
-                  <p className="text-content-secondary mb-2">{info.value}</p>
-                  <a
+            <div className="relative overflow-hidden rounded-[1.5rem] border border-brand/20 bg-brand/[0.08] p-5 sm:p-6">
+              <div className="pointer-events-none absolute -right-12 -top-16 h-40 w-40 rounded-full bg-brand/20 blur-3xl" />
+              <div className="relative">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-ok/20 bg-ok/10 px-3 py-1.5 text-[0.65rem] font-bold uppercase tracking-[0.16em] text-ok">
+                    <span className="h-1.5 w-1.5 rounded-full bg-ok" />
+                    Disponível para conversar
+                  </span>
+                  <span className="text-xs text-content-muted">Resposta em até 1 dia útil</span>
+                </div>
+                <p className="mt-5 max-w-sm text-lg font-semibold leading-snug text-content">
+                  Você traz o contexto. Eu ajudo a transformar a ideia em um produto claro.
+                </p>
+                <p className="mt-2 max-w-sm text-sm leading-relaxed text-content-secondary">
+                  Um bom ponto de partida pode ser uma mensagem curta, um briefing ou só uma pergunta.
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <div className="flex items-center justify-between gap-4">
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-content-muted">Prefere falar direto?</p>
+                <span className="font-mono text-[0.65rem] text-content-muted">03 canais</span>
+              </div>
+              <div className="mt-3 space-y-3">
+                {contactChannels.map((info) => (
+                  <motion.a
+                    key={info.title}
+                    variants={revealItem}
                     href={info.href}
                     target={info.href.startsWith('http') ? '_blank' : undefined}
                     rel={info.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                    className="text-brand font-bold text-sm hover:underline inline-flex items-center gap-2"
+                    className="glass-panel group flex items-center gap-3 rounded-2xl border border-line p-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand/50 hover:bg-surface-raised focus-visible:ring-2 focus-visible:ring-brand/40 sm:gap-4 sm:p-4"
                   >
-                    {info.label}
-                    <i className="fas fa-arrow-right text-[10px]" aria-hidden="true"></i>
-                  </a>
-                </div>
-              </motion.div>
-            ))}
+                    <IconBadge
+                      icon={`${info.prefix} ${info.icon}`}
+                      size="md"
+                      className="transition-transform duration-300 group-hover:scale-105"
+                    />
+                    <span className="min-w-0 flex-1">
+                      <span className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                        <span className="font-bold text-content">{info.title}</span>
+                        <span className="text-xs font-semibold text-brand opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+                          {info.action}
+                        </span>
+                      </span>
+                      <span className="mt-1 block truncate text-sm text-content-secondary">{info.value}</span>
+                    </span>
+                    <i className="fas fa-arrow-up-right-from-square shrink-0 text-xs text-content-muted transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand" aria-hidden="true" />
+                  </motion.a>
+                ))}
+              </div>
+            </div>
+
+            <motion.div
+              variants={revealItem}
+              className="rounded-2xl border border-line bg-surface/40 p-4 sm:p-5"
+            >
+              <div className="flex items-center justify-between gap-4">
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-content-muted">Como funciona</p>
+                <i className="fas fa-arrow-down text-xs text-brand" aria-hidden="true" />
+              </div>
+              <div className="mt-3 divide-y divide-line">
+                {contactSteps.map((step) => (
+                  <div key={step.number} className="flex items-center gap-3 py-3 first:pt-0 last:pb-0">
+                    <span className="font-mono text-[0.65rem] font-bold text-brand">{step.number}</span>
+                    <span className="text-sm text-content-secondary">{step.text}</span>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
           </motion.div>
 
           <motion.div
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="xl:col-span-7"
+            className="min-w-0"
           >
             {submissionStatus !== 'idle' && (
               <div
@@ -159,13 +232,23 @@ export function Contato() {
 
             <form
               onSubmit={handleSubmit}
-              className="glass-panel space-y-6 rounded-3xl border border-line p-5 shadow-2xl sm:p-8 lg:p-10"
+              className="glass-panel relative space-y-6 overflow-hidden rounded-[1.75rem] border border-line p-5 shadow-2xl sm:p-7 lg:p-8"
               aria-label="Formulário de contato"
               noValidate
             >
-              <div className="space-y-4">
-                <div className="space-y-2">
-                  <label htmlFor="nome" className="text-sm font-bold uppercase tracking-widest text-content-secondary">
+              <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-brand/10 blur-3xl" />
+              <div className="relative z-10 flex items-start justify-between gap-4 border-b border-line pb-5">
+                <div>
+                  <p className="text-[0.65rem] font-bold uppercase tracking-[0.2em] text-brand">Primeiro passo</p>
+                  <h3 className="mt-2 max-w-lg text-xl font-bold leading-tight text-content sm:text-2xl">Conte-me um pouco sobre o que você está construindo.</h3>
+                </div>
+                <span className="hidden shrink-0 rounded-full border border-line px-3 py-1.5 text-[0.65rem] font-bold uppercase tracking-[0.16em] text-content-muted sm:inline-flex">Leva 2 min</span>
+              </div>
+
+              <div className="relative z-10 space-y-5">
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <div className="space-y-2">
+                  <label htmlFor="nome" className="text-xs font-bold uppercase tracking-widest text-content-secondary">
                     Nome Completo <span className="text-brand">*</span>
                   </label>
                   <div className="relative group">
@@ -181,7 +264,7 @@ export function Contato() {
                       aria-invalid={!!fieldErrors.nome}
                       aria-describedby={fieldErrors.nome ? 'nome-error' : undefined}
                       className={cn(
-                        "w-full pl-12 pr-4 py-4 rounded-xl bg-surface-inset border transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 placeholder:text-content-muted",
+                        "w-full rounded-xl border bg-surface-inset py-3.5 pl-12 pr-4 transition-all placeholder:text-content-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40",
                         fieldErrors.nome ? "border-err/50" : "border-line focus:border-brand/50"
                       )}
                       placeholder="Seu nome"
@@ -201,10 +284,10 @@ export function Contato() {
                       </motion.p>
                     )}
                   </AnimatePresence>
-                </div>
+                  </div>
 
-                <div className="space-y-2">
-                  <label htmlFor="email" className="text-sm font-bold uppercase tracking-widest text-content-secondary">
+                  <div className="space-y-2">
+                  <label htmlFor="email" className="text-xs font-bold uppercase tracking-widest text-content-secondary">
                     Email <span className="text-brand">*</span>
                   </label>
                   <div className="relative group">
@@ -220,7 +303,7 @@ export function Contato() {
                       aria-invalid={!!fieldErrors.email}
                       aria-describedby={fieldErrors.email ? 'email-error' : undefined}
                       className={cn(
-                        "w-full pl-12 pr-4 py-4 rounded-xl bg-surface-inset border transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 placeholder:text-content-muted",
+                        "w-full rounded-xl border bg-surface-inset py-3.5 pl-12 pr-4 transition-all placeholder:text-content-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40",
                         fieldErrors.email ? "border-err/50" : "border-line focus:border-brand/50"
                       )}
                       placeholder="seu@email.com"
@@ -240,10 +323,11 @@ export function Contato() {
                       </motion.p>
                     )}
                   </AnimatePresence>
+                  </div>
                 </div>
 
                 <div className="space-y-2">
-                  <label htmlFor="mensagem" className="text-sm font-bold uppercase tracking-widest text-content-secondary">
+                  <label htmlFor="mensagem" className="text-xs font-bold uppercase tracking-widest text-content-secondary">
                     Mensagem <span className="text-brand">*</span>
                   </label>
                   <div className="relative group">
@@ -255,11 +339,11 @@ export function Contato() {
                       value={formData.mensagem}
                       onChange={handleChange}
                       onBlur={handleBlur}
-                      rows={5}
+                      rows={4}
                       aria-invalid={!!fieldErrors.mensagem}
                       aria-describedby={fieldErrors.mensagem ? 'mensagem-error' : undefined}
                       className={cn(
-                        "w-full pl-12 pr-4 py-4 rounded-xl bg-surface-inset border transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 resize-none placeholder:text-content-muted",
+                        "w-full resize-none rounded-xl border bg-surface-inset py-3.5 pl-12 pr-4 transition-all placeholder:text-content-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40",
                         fieldErrors.mensagem ? "border-err/50" : "border-line focus:border-brand/50"
                       )}
                       placeholder="Como posso ajudar?"
@@ -278,16 +362,16 @@ export function Contato() {
                 </div>
               </div>
 
-              <fieldset className="space-y-4 rounded-2xl border border-line bg-surface/60 p-5">
+              <fieldset className="relative z-10 space-y-3 rounded-2xl border border-line bg-surface/60 p-4 sm:p-5">
                 <legend className="px-2 text-sm font-bold uppercase tracking-widest text-content-secondary">
                   Briefing rápido <span className="font-normal normal-case tracking-normal text-content-muted">(opcional)</span>
                 </legend>
-                <p className="text-sm leading-relaxed text-content-secondary">
+                <p className="text-xs leading-relaxed text-content-secondary sm:text-sm">
                   Essas respostas ajudam a entender seu contexto antes da nossa primeira conversa.
                 </p>
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <label htmlFor="tipoProjeto" className="space-y-2">
-                    <span className="text-xs font-bold uppercase tracking-widest text-content-muted">O que você precisa?</span>
+                    <span className="text-[0.65rem] font-bold uppercase tracking-widest text-content-muted">O que você precisa?</span>
                     <div className="relative">
                       <select
                         id="tipoProjeto"
@@ -295,7 +379,7 @@ export function Contato() {
                         value={formData.tipoProjeto}
                         onChange={handleChange}
                         onBlur={handleBlur}
-                        className="w-full appearance-none rounded-xl border border-line bg-surface-inset px-4 py-3 pr-10 text-sm text-content transition-all focus:border-brand/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
+                        className="w-full appearance-none rounded-xl border border-line bg-surface-inset px-3 py-2.5 pr-10 text-sm text-content transition-all focus:border-brand/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
                       >
                         {projectTypeOptions.map((option) => (
                           <option key={option.value} value={option.value}>
@@ -308,7 +392,7 @@ export function Contato() {
                   </label>
 
                   <label htmlFor="prazo" className="space-y-2">
-                    <span className="text-xs font-bold uppercase tracking-widest text-content-muted">Quando pretende começar?</span>
+                    <span className="text-[0.65rem] font-bold uppercase tracking-widest text-content-muted">Quando pretende começar?</span>
                     <div className="relative">
                       <select
                         id="prazo"
@@ -316,7 +400,7 @@ export function Contato() {
                         value={formData.prazo}
                         onChange={handleChange}
                         onBlur={handleBlur}
-                        className="w-full appearance-none rounded-xl border border-line bg-surface-inset px-4 py-3 pr-10 text-sm text-content transition-all focus:border-brand/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
+                        className="w-full appearance-none rounded-xl border border-line bg-surface-inset px-3 py-2.5 pr-10 text-sm text-content transition-all focus:border-brand/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
                       >
                         {timelineOptions.map((option) => (
                           <option key={option.value} value={option.value}>
@@ -329,7 +413,7 @@ export function Contato() {
                   </label>
 
                   <label htmlFor="faixaInvestimento" className="space-y-2 sm:col-span-2">
-                    <span className="text-xs font-bold uppercase tracking-widest text-content-muted">Faixa de investimento</span>
+                    <span className="text-[0.65rem] font-bold uppercase tracking-widest text-content-muted">Faixa de investimento</span>
                     <div className="relative">
                       <select
                         id="faixaInvestimento"
@@ -337,7 +421,7 @@ export function Contato() {
                         value={formData.faixaInvestimento}
                         onChange={handleChange}
                         onBlur={handleBlur}
-                        className="w-full appearance-none rounded-xl border border-line bg-surface-inset px-4 py-3 pr-10 text-sm text-content transition-all focus:border-brand/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
+                        className="w-full appearance-none rounded-xl border border-line bg-surface-inset px-3 py-2.5 pr-10 text-sm text-content transition-all focus:border-brand/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
                       >
                         {budgetOptions.map((option) => (
                           <option key={option.value} value={option.value}>
@@ -351,7 +435,7 @@ export function Contato() {
                 </div>
               </fieldset>
 
-              <div className="flex items-start gap-3 p-4 rounded-xl bg-brand/5 border border-brand/10">
+              <div className="relative z-10 flex items-start gap-3 rounded-xl border border-brand/10 bg-brand/5 p-4">
                 <input
                   type="checkbox"
                   id="privacy-check"
@@ -396,17 +480,17 @@ export function Contato() {
                 type="submit"
                 disabled={isSubmitting || isBlocked}
                 aria-busy={isSubmitting}
-                className="w-full py-4 px-8 rounded-xl bg-brand text-content-on-brand font-bold text-lg hover:shadow-brand transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3 overflow-hidden relative group focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+                className="group relative z-10 flex w-full items-center justify-center gap-3 overflow-hidden rounded-xl bg-brand px-8 py-4 text-lg font-bold text-content-on-brand transition-all hover:shadow-brand disabled:cursor-not-allowed disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
               >
-                <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
+                <div className="pointer-events-none absolute inset-0 translate-y-full bg-white/20 transition-transform duration-300 group-hover:translate-y-0" />
                 {isSubmitting ? (
-                  <motion.div animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 1 }}>
+                  <motion.div className="relative z-10" animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 1 }}>
                     <i className="fas fa-circle-notch" aria-hidden="true"></i>
                   </motion.div>
                 ) : (
                   <>
-                    <i className="fas fa-paper-plane text-sm group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" aria-hidden="true"></i>
-                    <span>Enviar Mensagem</span>
+                    <i className="fas fa-paper-plane relative z-10 text-sm transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" aria-hidden="true"></i>
+                    <span className="relative z-10">Enviar Mensagem</span>
                   </>
                 )}
               </button>
