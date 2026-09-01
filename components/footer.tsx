@@ -33,11 +33,12 @@ export function Footer() {
           <div className="footer-section links">
             <h2 className="text-xl font-semibold mb-4">Explore</h2>
             <ul className="space-y-3">
-              {[
-                { href: '/#sobre', label: 'Sobre mim' },
-                { href: '/#projetos', label: 'Projetos' },
-                { href: '/#habilidades', label: 'Habilidades' },
-                { href: '/#contato', label: 'Contato' },
+                {[
+                  { href: '/#sobre', label: 'Sobre mim' },
+                  { href: '/#projetos', label: 'Projetos' },
+                  { href: '/#habilidades', label: 'Habilidades' },
+                  { href: '/curriculo', label: 'Currículo' },
+                  { href: '/#contato', label: 'Contato' },
                 { href: '/agendar', label: 'Agendar conversa' },
                 { href: '/privacy-policy', label: 'Privacidade' },
               ].map(({ href, label }) => (

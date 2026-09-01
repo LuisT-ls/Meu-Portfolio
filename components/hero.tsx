@@ -75,8 +75,8 @@ const heroIntents: [HeroIntent, HeroIntent, HeroIntent] = [
       'Uma visão de engenharia de produto que combina autonomia, colaboração e cuidado com a base técnica.',
     primaryLabel: 'Ver experiência',
     primaryHref: '#experiencia',
-    secondaryLabel: 'Baixar currículo',
-    secondaryHref: '/Data/Curr%C3%ADculo-Lu%C3%ADs%20Teixeira.pdf',
+    secondaryLabel: 'Ver currículo',
+    secondaryHref: '/curriculo',
     panelLabel: 'ENGENHARIA FULL-STACK',
     panelTitle: 'Visão ampla, execução cuidadosa.',
     panelDescription:
