@@ -1,8 +1,24 @@
 'use client'
 
 import Link from 'next/link'
+import dynamic from 'next/dynamic'
 import { motion, useReducedMotion } from 'framer-motion'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+
+const MobileCurriculumPreview = dynamic(
+  () => import('@/components/curriculo-mobile-preview').then((module) => module.MobileCurriculumPreview),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="flex min-h-[22rem] items-center justify-center rounded-xl bg-white px-6 py-12 text-center text-sm text-slate-500 shadow-lg">
+        <span className="inline-flex items-center gap-2">
+          <i className="fas fa-circle-notch fa-spin text-brand" aria-hidden="true" />
+          Preparando o preview…
+        </span>
+      </div>
+    ),
+  },
+)
 
 const curriculumVersions = {
   dev: {
@@ -39,7 +55,18 @@ export function CurriculoViewer({ initialVariant = 'dev' }: { initialVariant?: C
   const reduceMotion = useReducedMotion() ?? false
   const [selectedVariant, setSelectedVariant] = useState<CurriculumVariant>(initialVariant)
   const [shareState, setShareState] = useState<ShareState>('idle')
+  const [isMobilePreview, setIsMobilePreview] = useState(false)
   const selectedCurriculum = curriculumVersions[selectedVariant]
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(max-width: 1023px)')
+    const updatePreviewMode = () => setIsMobilePreview(mediaQuery.matches)
+
+    updatePreviewMode()
+    mediaQuery.addEventListener('change', updatePreviewMode)
+
+    return () => mediaQuery.removeEventListener('change', updatePreviewMode)
+  }, [])
 
   const handleVariantChange = (variant: CurriculumVariant) => {
     setSelectedVariant(variant)
@@ -280,13 +307,22 @@ export function CurriculoViewer({ initialVariant = 'dev' }: { initialVariant?: C
             </div>
 
             <div className="bg-surface-inset p-2 sm:p-4 lg:p-5">
-              <iframe
-                key={selectedVariant}
-                src={`${selectedCurriculum.pdf}#view=FitH`}
-                title={`Preview do currículo de Luís Teixeira · ${selectedCurriculum.label}`}
-                loading="lazy"
-                className="h-[70svh] min-h-[520px] w-full rounded-xl bg-white shadow-lg sm:min-h-[680px] lg:h-[calc(100svh-12rem)] lg:min-h-[720px]"
-              />
+              {isMobilePreview ? (
+                <MobileCurriculumPreview
+                  key={selectedVariant}
+                  pdf={selectedCurriculum.pdf}
+                  expectedPages={selectedCurriculum.pages}
+                  label={selectedCurriculum.label}
+                />
+              ) : (
+                <iframe
+                  key={selectedVariant}
+                  src={`${selectedCurriculum.pdf}#view=FitH`}
+                  title={`Preview do currículo de Luís Teixeira · ${selectedCurriculum.label}`}
+                  loading="lazy"
+                  className="h-[70svh] min-h-[520px] w-full rounded-xl bg-white shadow-lg sm:min-h-[680px] lg:h-[calc(100svh-12rem)] lg:min-h-[720px]"
+                />
+              )}
             </div>
 
             <div className="flex flex-col gap-3 border-t border-line px-5 py-4 text-sm text-content-secondary sm:flex-row sm:items-center sm:justify-between sm:px-6">
