@@ -31,14 +31,14 @@ export function AnalyticsConsent({ onAccept, onReject }: AnalyticsConsentProps) 
           <button
             type="button"
             onClick={onReject}
-            className="rounded-xl border border-line px-3.5 py-2 text-sm font-semibold text-content-secondary transition-colors hover:bg-surface hover:text-content focus-visible:ring-2 focus-visible:ring-brand/40"
+            className="rounded-xl border border-line px-3.5 py-2 text-sm font-semibold text-content-secondary transition hover:bg-surface hover:text-content focus-visible:ring-2 focus-visible:ring-brand/40 active:scale-[0.97]"
           >
             Recusar
           </button>
           <button
             type="button"
             onClick={onAccept}
-            className="rounded-xl bg-brand px-3.5 py-2 text-sm font-semibold text-content-on-brand transition-colors hover:bg-brand-hover focus-visible:ring-2 focus-visible:ring-brand/40"
+            className="rounded-xl bg-brand px-3.5 py-2 text-sm font-semibold text-content-on-brand transition hover:bg-brand-hover focus-visible:ring-2 focus-visible:ring-brand/40 active:scale-[0.97]"
           >
             Aceitar
           </button>

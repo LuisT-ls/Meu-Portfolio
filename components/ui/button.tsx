@@ -148,7 +148,7 @@ const BASE_CLASSES = cn(
   'overflow-hidden',
   /* Transições suaves com curvas premium definidas no globals.css
      duration-normal = 180ms, ease-out-expo = cubic-bezier(0.16,1,0.3,1) */
-  'transition-all duration-normal ease-out-expo',
+  'transition duration-normal ease-out-expo',
   /* Compositing hint para GPU — previne jank no transform hover */
   'will-change-transform',
   /* Focus reset — o ring é definido por variant */
@@ -161,6 +161,8 @@ const BASE_CLASSES = cn(
      O combinado de -translate-y-px + shadow maior = profundidade real.
   */
   'hover:-translate-y-px',
+  /* Feedback ao pressionar: encolhe levemente, confirma que o clique foi ouvido */
+  'active:translate-y-0 active:scale-[0.97]',
 )
 
 /* ────────────────────────────────────────────────────────────

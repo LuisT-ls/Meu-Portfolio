@@ -133,7 +133,7 @@ export function Contato() {
                     href={info.href}
                     target={info.href.startsWith('http') ? '_blank' : undefined}
                     rel={info.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                    className="glass-panel group flex items-center gap-3 rounded-2xl border border-line p-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand/50 hover:bg-surface-raised focus-visible:ring-2 focus-visible:ring-brand/40 sm:gap-4 sm:p-4"
+                    className="glass-panel group flex items-center gap-3 rounded-2xl border border-line p-3.5 transition duration-300 hover:-translate-y-0.5 hover:border-brand/50 hover:bg-surface-raised focus-visible:ring-2 focus-visible:ring-brand/40 sm:gap-4 sm:p-4"
                   >
                     <IconBadge
                       icon={`${info.prefix} ${info.icon}`}
@@ -149,7 +149,7 @@ export function Contato() {
                       </span>
                       <span className="mt-1 block truncate text-sm text-content-secondary">{info.value}</span>
                     </span>
-                    <i className="fas fa-arrow-up-right-from-square shrink-0 text-xs text-content-muted transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand" aria-hidden="true" />
+                    <i className="fas fa-arrow-up-right-from-square shrink-0 text-xs text-content-muted transition duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand" aria-hidden="true" />
                   </motion.a>
                 ))}
               </div>
@@ -264,7 +264,7 @@ export function Contato() {
                       aria-invalid={!!fieldErrors.nome}
                       aria-describedby={fieldErrors.nome ? 'nome-error' : undefined}
                       className={cn(
-                        "w-full rounded-xl border bg-surface-inset py-3.5 pl-12 pr-4 transition-all placeholder:text-content-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40",
+                        "w-full rounded-xl border bg-surface-inset py-3.5 pl-12 pr-4 transition placeholder:text-content-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40",
                         fieldErrors.nome ? "border-err/50" : "border-line focus:border-brand/50"
                       )}
                       placeholder="Seu nome"
@@ -303,7 +303,7 @@ export function Contato() {
                       aria-invalid={!!fieldErrors.email}
                       aria-describedby={fieldErrors.email ? 'email-error' : undefined}
                       className={cn(
-                        "w-full rounded-xl border bg-surface-inset py-3.5 pl-12 pr-4 transition-all placeholder:text-content-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40",
+                        "w-full rounded-xl border bg-surface-inset py-3.5 pl-12 pr-4 transition placeholder:text-content-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40",
                         fieldErrors.email ? "border-err/50" : "border-line focus:border-brand/50"
                       )}
                       placeholder="seu@email.com"
@@ -343,7 +343,7 @@ export function Contato() {
                       aria-invalid={!!fieldErrors.mensagem}
                       aria-describedby={fieldErrors.mensagem ? 'mensagem-error' : undefined}
                       className={cn(
-                        "w-full resize-none rounded-xl border bg-surface-inset py-3.5 pl-12 pr-4 transition-all placeholder:text-content-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40",
+                        "w-full resize-none rounded-xl border bg-surface-inset py-3.5 pl-12 pr-4 transition placeholder:text-content-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40",
                         fieldErrors.mensagem ? "border-err/50" : "border-line focus:border-brand/50"
                       )}
                       placeholder="Como posso ajudar?"
@@ -379,7 +379,7 @@ export function Contato() {
                         value={formData.tipoProjeto}
                         onChange={handleChange}
                         onBlur={handleBlur}
-                        className="w-full appearance-none rounded-xl border border-line bg-surface-inset px-3 py-2.5 pr-10 text-sm text-content transition-all focus:border-brand/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
+                        className="w-full appearance-none rounded-xl border border-line bg-surface-inset px-3 py-2.5 pr-10 text-sm text-content transition focus:border-brand/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
                       >
                         {projectTypeOptions.map((option) => (
                           <option key={option.value} value={option.value}>
@@ -400,7 +400,7 @@ export function Contato() {
                         value={formData.prazo}
                         onChange={handleChange}
                         onBlur={handleBlur}
-                        className="w-full appearance-none rounded-xl border border-line bg-surface-inset px-3 py-2.5 pr-10 text-sm text-content transition-all focus:border-brand/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
+                        className="w-full appearance-none rounded-xl border border-line bg-surface-inset px-3 py-2.5 pr-10 text-sm text-content transition focus:border-brand/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
                       >
                         {timelineOptions.map((option) => (
                           <option key={option.value} value={option.value}>
@@ -421,7 +421,7 @@ export function Contato() {
                         value={formData.faixaInvestimento}
                         onChange={handleChange}
                         onBlur={handleBlur}
-                        className="w-full appearance-none rounded-xl border border-line bg-surface-inset px-3 py-2.5 pr-10 text-sm text-content transition-all focus:border-brand/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
+                        className="w-full appearance-none rounded-xl border border-line bg-surface-inset px-3 py-2.5 pr-10 text-sm text-content transition focus:border-brand/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
                       >
                         {budgetOptions.map((option) => (
                           <option key={option.value} value={option.value}>
@@ -480,11 +480,11 @@ export function Contato() {
                 type="submit"
                 disabled={isSubmitting || isBlocked}
                 aria-busy={isSubmitting}
-                className="group relative z-10 flex w-full items-center justify-center gap-3 overflow-hidden rounded-xl bg-brand px-8 py-4 text-lg font-bold text-content-on-brand transition-all hover:shadow-brand disabled:cursor-not-allowed disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+                className="group relative z-10 flex w-full items-center justify-center gap-3 overflow-hidden rounded-xl bg-brand px-8 py-4 text-lg font-bold text-content-on-brand transition hover:shadow-brand disabled:cursor-not-allowed disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas active:scale-[0.97]"
               >
                 <div className="pointer-events-none absolute inset-0 translate-y-full bg-white/20 transition-transform duration-300 group-hover:translate-y-0" />
                 {isSubmitting ? (
-                  <motion.div className="relative z-10" animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 1 }}>
+                  <motion.div className="relative z-10" animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 0.7, ease: 'linear' }}>
                     <i className="fas fa-circle-notch" aria-hidden="true"></i>
                   </motion.div>
                 ) : (

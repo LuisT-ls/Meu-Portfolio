@@ -34,6 +34,12 @@
   /* Para dismiss/exit: aceleração, sai do stage com propósito */
   --ease-in-quart:  cubic-bezier(0.5, 0, 0.75, 0);
 
+  /* Ease-out forte: padrão para entradas, saídas e feedback de UI */
+  --ease-out-strong:    cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* Ease-in-out forte: elementos que se movem na tela */
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+
   /* Para transforms de hover magnético */
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
 
@@ -549,12 +555,15 @@
   border-width: 0;
 }
 
-/* Reduced motion — respeita preferências do sistema */
+/* Reduced motion — respeita preferências do sistema.
+   Menos movimento, não zero: deslocamentos e escalas somem,
+   mas mudanças de cor e opacidade continuam suaves. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+    transition-property: color, background-color, border-color, opacity, box-shadow !important;
+    transition-duration: 150ms !important;
   }
 }

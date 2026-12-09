@@ -121,7 +121,7 @@ export function Habilidades() {
                   aria-controls="hab-panel"
                   onClick={() => setActive(i)}
                   className={[
-                    'relative text-left px-5 py-4 transition-all duration-200 whitespace-nowrap md:whitespace-normal',
+                    'relative text-left px-5 py-4 transition duration-200 whitespace-nowrap md:whitespace-normal',
                     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:ring-inset',
                     isActive
                       ? 'text-brand bg-brand/5'
@@ -180,10 +180,9 @@ export function Habilidades() {
                     <motion.div
                       key={skill.name}
                       variants={revealItem}
-                      whileHover={{ y: -4 }}
                       className="group flex flex-col items-center gap-3 rounded-2xl border border-line bg-surface p-3 transition-colors duration-200 hover:border-brand/40 hover:bg-brand/5 sm:p-4"
                     >
-                      <div className="relative w-10 h-10 transition-transform duration-300 group-hover:scale-110">
+                      <div className="relative w-10 h-10 transition-transform duration-200 ease-out group-hover:scale-105">
                         <Image
                           src={skill.icon}
                           alt={skill.name}

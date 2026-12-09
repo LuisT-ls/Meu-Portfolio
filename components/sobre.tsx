@@ -75,14 +75,13 @@ export function Sobre() {
                   { icon: 'fa-flask', text: 'Pesquisador PIBIC na UFBA' },
                   { icon: 'fa-microchip', text: 'Entusiasta de IA' },
                 ].map((item, i) => (
-                  <motion.li
+                  <li
                     key={i}
-                    whileHover={{ x: 5 }}
-                    className="flex items-center gap-3 p-2 rounded-lg hover:bg-surface transition-colors"
+                    className="flex items-center gap-3 p-2 rounded-lg"
                   >
                     <i className={`fas ${item.icon} text-brand`} aria-hidden="true"></i>
                     <span className="text-sm font-medium">{item.text}</span>
-                  </motion.li>
+                  </li>
                 ))}
               </ul>
             </div>

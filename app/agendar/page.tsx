@@ -49,7 +49,7 @@ export default function SchedulePage() {
               href={schedulingUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group rounded-3xl border border-brand/30 bg-brand/5 p-5 transition-all hover:-translate-y-1 hover:border-brand/60 hover:shadow-brand focus-visible:ring-2 focus-visible:ring-brand/40 sm:p-7"
+              className="group rounded-3xl border border-brand/30 bg-brand/5 p-5 transition hover:-translate-y-1 hover:border-brand/60 hover:shadow-brand focus-visible:ring-2 focus-visible:ring-brand/40 sm:p-7"
             >
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand text-content-on-brand">
                 <i className={hasSchedulingIntegration ? 'fas fa-calendar-check' : 'fab fa-whatsapp'} aria-hidden="true"></i>
@@ -70,7 +70,7 @@ export default function SchedulePage() {
 
             <Link
               href="/#contato"
-              className="group rounded-3xl border border-line bg-surface p-5 transition-all hover:-translate-y-1 hover:border-brand/40 hover:shadow-xl focus-visible:ring-2 focus-visible:ring-brand/40 sm:p-7"
+              className="group rounded-3xl border border-line bg-surface p-5 transition hover:-translate-y-1 hover:border-brand/40 hover:shadow-xl focus-visible:ring-2 focus-visible:ring-brand/40 sm:p-7"
             >
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand/10 text-brand">
                 <i className="fas fa-clipboard-list" aria-hidden="true"></i>
@@ -99,12 +99,12 @@ export default function SchedulePage() {
               <ol className="relative grid gap-3 sm:grid-cols-3 sm:gap-4">
                 {expectationSteps.map(([number, title, description]) => (
                   <li key={number} className="group relative z-10">
-                    <div className="h-full rounded-2xl border border-line bg-surface/50 p-4 transition-all duration-300 hover:-translate-y-1 hover:border-brand/50 hover:bg-surface hover:shadow-md">
+                    <div className="h-full rounded-2xl border border-line bg-surface/50 p-4 transition duration-300 hover:-translate-y-1 hover:border-brand/50 hover:bg-surface hover:shadow-md">
                       <div className="flex items-center justify-between gap-3">
                         <span className="flex h-8 w-8 items-center justify-center rounded-full border border-brand/30 bg-brand/10 font-mono text-xs font-bold text-brand transition-colors duration-300 group-hover:bg-brand group-hover:text-content-on-brand">
                           {number}
                         </span>
-                        <i className="fas fa-arrow-up-right-from-square text-[0.65rem] text-content-muted opacity-0 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand group-hover:opacity-100" aria-hidden="true" />
+                        <i className="fas fa-arrow-up-right-from-square text-[0.65rem] text-content-muted opacity-0 transition duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand group-hover:opacity-100" aria-hidden="true" />
                       </div>
                       <h3 className="mt-5 text-lg font-bold leading-tight text-content">{title}</h3>
                       <p className="mt-2 text-sm leading-relaxed text-content-secondary">{description}</p>
