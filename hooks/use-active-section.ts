@@ -3,38 +3,53 @@
 import { useState, useEffect } from 'react'
 
 interface UseActiveSectionOptions {
-  rootMargin?: string
+  /** Fração da altura da viewport usada como linha de referência (0–1). */
+  offset?: number
 }
 
 /**
- * Detecta qual seção está visível no viewport usando IntersectionObserver.
- * Extraído do Header para ser reutilizável em qualquer navegação.
+ * Detecta qual seção está sob a linha de referência da viewport.
+ *
+ * Busca os elementos a cada medição em vez de observá-los uma única vez:
+ * as seções abaixo da dobra são carregadas com next/dynamic e ainda não
+ * existem no DOM quando o Header monta.
  */
 export function useActiveSection(
   sectionIds: string[],
-  { rootMargin = '-40% 0px -55% 0px' }: UseActiveSectionOptions = {}
+  { offset = 0.4 }: UseActiveSectionOptions = {}
 ): string {
   const [activeSection, setActiveSection] = useState('')
 
   useEffect(() => {
-    const observers: IntersectionObserver[] = []
+    let frame = 0
 
-    sectionIds.forEach((id) => {
-      const el = document.getElementById(id)
-      if (!el) return
+    const measure = () => {
+      frame = 0
+      const line = window.innerHeight * offset
+      let current = ''
 
-      const observer = new IntersectionObserver(
-        (entries) => {
-          if (entries[0]?.isIntersecting) setActiveSection(id)
-        },
-        { rootMargin }
-      )
-      observer.observe(el)
-      observers.push(observer)
-    })
+      for (const id of sectionIds) {
+        const el = document.getElementById(id)
+        if (el && el.getBoundingClientRect().top <= line) current = id
+      }
 
-    return () => observers.forEach((o) => o.disconnect())
-  }, [sectionIds, rootMargin])
+      setActiveSection(current)
+    }
+
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(measure)
+    }
+
+    measure()
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+    }
+  }, [sectionIds, offset])
 
   return activeSection
 }

@@ -28,7 +28,7 @@ const heroIntents: [HeroIntent, HeroIntent, HeroIntent] = [
     id: 'contract',
     label: 'Quero conversar',
     eyebrow: 'Do briefing ao produto',
-    highlight: 'que resolve de verdade.',
+    highlight: 'que resolvem de verdade.',
     description:
       'Junto contexto, experiência e engenharia para transformar uma ideia importante em uma entrega clara, segura e pronta para evoluir.',
     primaryLabel: 'Entrar em contato',
@@ -70,7 +70,7 @@ const heroIntents: [HeroIntent, HeroIntent, HeroIntent] = [
     id: 'recruiter',
     label: 'Quero ver a trajetória',
     eyebrow: 'Visão ponta a ponta',
-    highlight: 'que aguenta crescer.',
+    highlight: 'que aguentam crescer.',
     description:
       'Uma visão de engenharia de produto que combina autonomia, colaboração e cuidado com a base técnica.',
     primaryLabel: 'Ver experiência',
