@@ -56,7 +56,7 @@ export function Header() {
     <header
       role="banner"
       className={cn(
-        'fixed top-0 left-0 right-0 z-50 transition-all duration-500',
+        'fixed top-0 left-0 right-0 z-50 transition-[padding] duration-200 ease-out',
         isScrolled ? 'py-2' : 'py-4'
       )}
     >
@@ -81,7 +81,7 @@ export function Header() {
             className="relative text-2xl font-display font-bold tracking-tighter text-brand group"
           >
             LT.
-            <span className="absolute -bottom-0.5 left-0 w-0 h-0.5 bg-brand group-hover:w-full transition-all duration-300 rounded-full" />
+            <span className="absolute -bottom-0.5 left-0 w-full h-0.5 origin-left scale-x-0 bg-brand group-hover:scale-x-100 transition-transform duration-200 ease-out rounded-full" />
           </Link>
 
           {/* Desktop nav — pill */}
@@ -92,7 +92,7 @@ export function Header() {
           >
             <ul
               className={cn(
-                'flex items-center gap-1 px-2 py-1.5 rounded-full transition-all duration-300',
+                'flex items-center gap-1 px-2 py-1.5 rounded-full transition duration-300',
                 isScrolled
                   ? 'bg-surface/80 backdrop-blur-sm'
                   : 'bg-transparent'
@@ -154,7 +154,7 @@ export function Header() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Perfil no GitHub"
-              className="w-9 h-9 flex items-center justify-center rounded-full text-content-secondary hover:bg-surface hover:text-content transition-all duration-200"
+              className="w-9 h-9 flex items-center justify-center rounded-full text-content-secondary hover:bg-surface hover:text-content transition duration-200 active:scale-[0.97]"
             >
               <i className="fab fa-github text-lg"></i>
             </a>
@@ -163,7 +163,7 @@ export function Header() {
             <button
               onClick={toggleTheme}
               aria-label="Alternar tema"
-              className="w-9 h-9 flex items-center justify-center rounded-full text-content-secondary hover:bg-surface hover:text-content transition-all duration-200"
+              className="w-9 h-9 flex items-center justify-center rounded-full text-content-secondary hover:bg-surface hover:text-content transition duration-200 active:scale-[0.97]"
             >
               <AnimatePresence mode="wait" initial={false}>
                 <motion.i
@@ -184,11 +184,11 @@ export function Header() {
               aria-expanded={isMenuOpen}
               aria-controls="mobile-nav"
               aria-label={isMenuOpen ? 'Fechar menu' : 'Abrir menu'}
-              className="xl:hidden w-9 h-9 flex flex-col items-center justify-center gap-1.5 rounded-full hover:bg-surface transition-colors"
+              className="xl:hidden w-9 h-9 flex flex-col items-center justify-center gap-1.5 rounded-full hover:bg-surface transition active:scale-[0.97]"
             >
-              <span className={cn('block h-0.5 w-5 bg-current transition-all duration-300 origin-center', isMenuOpen && 'rotate-45 translate-y-2')} />
-              <span className={cn('block h-0.5 w-5 bg-current transition-all duration-300', isMenuOpen && 'opacity-0 scale-x-0')} />
-              <span className={cn('block h-0.5 w-5 bg-current transition-all duration-300 origin-center', isMenuOpen && '-rotate-45 -translate-y-2')} />
+              <span className={cn('block h-0.5 w-5 bg-current transition duration-300 origin-center', isMenuOpen && 'rotate-45 translate-y-2')} />
+              <span className={cn('block h-0.5 w-5 bg-current transition duration-300', isMenuOpen && 'opacity-0 scale-x-0')} />
+              <span className={cn('block h-0.5 w-5 bg-current transition duration-300 origin-center', isMenuOpen && '-rotate-45 -translate-y-2')} />
             </button>
           </div>
         </div>
@@ -222,7 +222,7 @@ export function Header() {
                       onClick={handleLinkClick}
                       aria-current={isActive ? 'location' : undefined}
                       className={cn(
-                        'flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm transition-all duration-200',
+                        'flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm transition duration-200',
                         isActive
                           ? 'bg-brand/10 text-brand'
                           : 'text-content hover:bg-surface hover:text-content'

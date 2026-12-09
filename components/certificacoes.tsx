@@ -1,6 +1,5 @@
 'use client'
 
-import { useState } from 'react'
 import Image from 'next/image'
 import { useInView } from '@/hooks/use-in-view'
 import { cn } from '@/lib/utils'
@@ -21,34 +20,29 @@ function CertificacaoCard({
   }
   index: number
 }) {
-  const [isHovered, setIsHovered] = useState(false)
-  const [ref, isInView] = useInView<HTMLElement>({ once: true, rootMargin: '-100px' })
+  const [ref, isInView] = useInView<HTMLDivElement>({ once: true, rootMargin: '-100px' })
 
   return (
-    <article
+    /* Entrada (opacidade + deslocamento) fica no wrapper, com atraso escalonado.
+       O hover fica no <article>, sem atraso, para responder na hora. */
+    <div
       ref={ref}
       className={cn(
-        'certificacao bg-surface p-6 rounded-lg shadow-md',
-        'transition-all duration-500 ease-out',
-        'hover:shadow-xl hover:scale-105 hover:-translate-y-2',
-        'border border-transparent hover:border-brand/20',
-        isInView
-          ? 'opacity-100 translate-y-0'
-          : 'opacity-0 translate-y-8'
+        'transition-[opacity,transform] duration-500 ease-out',
+        isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
       )}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      style={{
-        transitionDelay: isInView ? `${index * 150}ms` : '0ms',
-      }}
+      style={{ transitionDelay: isInView ? `${index * 60}ms` : '0ms' }}
+    >
+    <article
+      className={cn(
+        'certificacao group h-full bg-surface p-6 rounded-lg shadow-md',
+        'border border-transparent',
+        'transition-[transform,box-shadow,border-color] duration-200 ease-out',
+        'hover:-translate-y-1 hover:shadow-xl hover:border-brand/20'
+      )}
     >
       <div className="cert-logo mb-4 flex justify-center">
-        <div
-          className={cn(
-            'transition-all duration-300',
-            isHovered && 'scale-110 rotate-6'
-          )}
-        >
+        <div className="transition-transform duration-200 ease-out group-hover:scale-105">
           <Image
             src={cert.logo}
             alt={cert.alt}
@@ -62,13 +56,7 @@ function CertificacaoCard({
         </div>
       </div>
       <div className="cert-info">
-        <h3
-          className={cn(
-            'text-xl font-semibold mb-2 text-content',
-            'transition-colors duration-300',
-            isHovered && 'text-brand'
-          )}
-        >
+        <h3 className="text-xl font-semibold mb-2 text-content transition-colors duration-200 group-hover:text-brand">
           {cert.titulo}
         </h3>
         <time className="text-sm text-content-secondary block mb-2">
@@ -81,14 +69,7 @@ function CertificacaoCard({
           {cert.skills.map((skill, i) => (
             <span
               key={i}
-              className={cn(
-                'px-3 py-1 bg-brand/10 text-brand rounded-full text-sm',
-                'transition-all duration-300',
-                isHovered && 'bg-brand/20 scale-105'
-              )}
-              style={{
-                transitionDelay: isHovered ? `${i * 50}ms` : '0ms',
-              }}
+              className="px-3 py-1 bg-brand/10 text-brand rounded-full text-sm transition-colors duration-200 group-hover:bg-brand/20"
             >
               {skill}
             </span>
@@ -98,18 +79,14 @@ function CertificacaoCard({
           href={cert.link}
           target={cert.external ? '_blank' : undefined}
           rel={cert.external ? 'noopener noreferrer' : undefined}
-          className={cn(
-            'cert-link inline-flex items-center gap-2 text-brand',
-            'transition-all duration-300',
-            'hover:text-brand/80 hover:gap-3',
-            isHovered && 'font-semibold'
-          )}
+          className="cert-link group/link inline-flex items-center gap-2 text-brand transition-colors duration-150 hover:text-brand/80"
         >
-          <i className="fas fa-external-link-alt"></i>
+          <i className="fas fa-external-link-alt transition-transform duration-150 ease-out group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" aria-hidden="true"></i>
           {cert.external ? 'Verificar Credencial' : 'Verificar Certificado'}
         </a>
       </div>
     </article>
+    </div>
   )
 }
 
@@ -160,7 +137,7 @@ export function Certificacoes() {
         <h2
           className={cn(
             'section-title text-3xl sm:text-4xl font-bold text-center mb-12 text-content',
-            'transition-all duration-700 ease-out',
+            'transition-[opacity,transform] duration-500 ease-out',
             sectionInView
               ? 'opacity-100 translate-y-0'
               : 'opacity-0 -translate-y-8'

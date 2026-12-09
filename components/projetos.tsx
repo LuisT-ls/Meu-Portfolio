@@ -37,11 +37,11 @@ function ProjectCard({
     <motion.div
       variants={revealItem}
       layout
-      className={`glass-panel group flex flex-col rounded-2xl border border-line p-5 transition-all duration-300 hover:border-brand/30 sm:p-6 ${isMobileOverflow && !showOverflowOnMobile ? 'hidden sm:flex' : ''}`}
+      className={`glass-panel group flex flex-col rounded-2xl border border-line p-5 transition duration-300 hover:border-brand/30 sm:p-6 ${isMobileOverflow && !showOverflowOnMobile ? 'hidden sm:flex' : ''}`}
     >
       <div className="flex items-start justify-between mb-4">
         <div>
-          <div className="w-10 h-10 rounded-xl bg-brand/10 flex items-center justify-center text-brand group-hover:bg-brand group-hover:text-content-on-brand transition-all duration-300">
+          <div className="w-10 h-10 rounded-xl bg-brand/10 flex items-center justify-center text-brand group-hover:bg-brand group-hover:text-content-on-brand transition duration-300">
             <i className="fas fa-folder-open text-sm" aria-hidden="true"></i>
           </div>
           <span className="inline-flex mt-3 px-2.5 py-1 text-xs font-semibold rounded-full bg-surface text-content-muted">
@@ -171,7 +171,7 @@ export function Projetos() {
               key={f.value}
               onClick={() => handleFilterChange(f.value)}
               aria-pressed={activeFilter === f.value}
-              className={`px-5 py-2 rounded-full text-sm font-semibold transition-all duration-200 focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas ${
+              className={`px-5 py-2 rounded-full text-sm font-semibold transition duration-200 focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas ${
                 activeFilter === f.value
                   ? 'bg-brand text-content-on-brand shadow-lg shadow-brand/25'
                   : 'bg-surface text-content-secondary hover:bg-surface-raised hover:text-content'
@@ -218,7 +218,7 @@ export function Projetos() {
               onClick={() => setIsExpanded((expanded) => !expanded)}
               aria-expanded={isExpanded}
               aria-controls="projects-grid"
-              className="group inline-flex items-center gap-2 rounded-full border border-line bg-surface px-5 py-3 text-sm font-semibold text-content-secondary transition-all duration-200 hover:border-brand/50 hover:bg-surface-raised hover:text-content focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+              className="group inline-flex items-center gap-2 rounded-full border border-line bg-surface px-5 py-3 text-sm font-semibold text-content-secondary transition duration-200 hover:border-brand/50 hover:bg-surface-raised hover:text-content focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas active:scale-[0.97]"
             >
               {isExpanded ? 'Mostrar menos' : 'Ver mais projetos'}
               <i
@@ -239,7 +239,7 @@ export function Projetos() {
             href="https://github.com/LuisT-ls"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 border border-line rounded-full text-content-secondary hover:text-content hover:border-brand/50 transition-all duration-200 font-medium focus-visible:ring-2 focus-visible:ring-brand/40"
+            className="inline-flex items-center gap-2 px-6 py-3 border border-line rounded-full text-content-secondary hover:text-content hover:border-brand/50 transition duration-200 font-medium focus-visible:ring-2 focus-visible:ring-brand/40 active:scale-[0.97]"
           >
             <i className="fab fa-github"></i>
             Ver todos no GitHub

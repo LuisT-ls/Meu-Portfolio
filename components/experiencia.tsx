@@ -171,7 +171,7 @@ export function Experiencia() {
                   aria-controls="exp-panel"
                   onClick={() => setActive(i)}
                   className={[
-                    'relative text-left px-5 py-4 transition-all duration-200 whitespace-nowrap md:whitespace-normal',
+                    'relative text-left px-5 py-4 transition duration-200 whitespace-nowrap md:whitespace-normal',
                     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:ring-inset',
                     isActive
                       ? 'text-brand bg-brand/5'

@@ -22,6 +22,11 @@ const token = (variable: string) =>
 
 const config: Config = {
   darkMode: ['class'],
+  /* hover: só em dispositivos com mouse — em telas de toque o "hover"
+     dispara no toque e deixa o elemento preso no estado de hover */
+  future: {
+    hoverOnlyWhenSupported: true,
+  },
   content: [
     './pages/**/*.{js,ts,jsx,tsx,mdx}',
     './components/**/*.{js,ts,jsx,tsx,mdx}',
@@ -256,11 +261,13 @@ const config: Config = {
 
     /* ── TRANSIÇÕES ─────────────────────────────────────── */
     transitionTimingFunction: {
-      DEFAULT:    'var(--ease-standard)',
+      /* Padrão: ease-out forte — começa rápido, a interface responde na hora.
+         As curvas nativas do CSS são fracas demais para UI. */
+      DEFAULT:    'var(--ease-out-strong)',
       linear:     'linear',
       in:         'cubic-bezier(0.4, 0, 1, 1)',
-      out:        'cubic-bezier(0, 0, 0.2, 1)',
-      'in-out':   'cubic-bezier(0.4, 0, 0.2, 1)',
+      out:        'var(--ease-out-strong)',
+      'in-out':   'var(--ease-in-out-strong)',
       /* Curvas premium do Design System */
       'spring':       'var(--ease-spring)',
       'out-expo':     'var(--ease-out-expo)',

@@ -173,7 +173,7 @@ export function CurriculoViewer({ initialVariant = 'dev' }: { initialVariant?: C
                         aria-selected={isSelected}
                         aria-controls="curriculum-preview"
                         onClick={() => handleVariantChange(variant)}
-                        className={`flex min-h-16 items-center gap-3 rounded-[1rem] px-4 py-3 text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas ${
+                        className={`flex min-h-16 items-center gap-3 rounded-[1rem] px-4 py-3 text-left transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas ${
                           isSelected
                             ? 'bg-brand text-content-on-brand shadow-md shadow-brand/20'
                             : 'text-content-secondary hover:bg-surface-raised hover:text-content'
@@ -210,7 +210,7 @@ export function CurriculoViewer({ initialVariant = 'dev' }: { initialVariant?: C
               <a
                 href={selectedCurriculum.pdf}
                 download={selectedCurriculum.downloadName}
-                className="inline-flex min-h-12 items-center gap-2 rounded-full border border-transparent bg-brand px-5 py-3 text-sm font-semibold text-content-on-brand shadow-sm transition-all duration-200 hover:bg-brand-hover hover:shadow-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/70 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+                className="inline-flex min-h-12 items-center gap-2 rounded-full border border-transparent bg-brand px-5 py-3 text-sm font-semibold text-content-on-brand shadow-sm transition duration-200 hover:bg-brand-hover hover:shadow-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/70 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas active:scale-[0.97]"
               >
                 <i className="fas fa-download text-xs" aria-hidden="true" />
                 Baixar {selectedCurriculum.shortLabel}
@@ -219,7 +219,7 @@ export function CurriculoViewer({ initialVariant = 'dev' }: { initialVariant?: C
                 href={`${selectedCurriculum.pdf}#view=FitH`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center gap-2 rounded-full border border-line bg-surface px-5 py-3 text-sm font-semibold text-content transition-all duration-200 hover:border-line-strong hover:bg-surface-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+                className="inline-flex min-h-12 items-center gap-2 rounded-full border border-line bg-surface px-5 py-3 text-sm font-semibold text-content transition duration-200 hover:border-line-strong hover:bg-surface-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas active:scale-[0.97]"
               >
                 <i className="fas fa-up-right-from-square text-xs" aria-hidden="true" />
                 Abrir em nova aba

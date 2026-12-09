@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Inter, Outfit } from 'next/font/google'
 import './globals.css'
 import { ThemeProvider } from '@/components/theme-provider'
+import { MotionProvider } from '@/components/motion-provider'
 import { FirebaseProvider } from '@/lib/firebase-provider'
 import { ErrorBoundary } from '@/components/error-boundary'
 import { Toaster } from 'sonner'
@@ -178,7 +179,7 @@ export default function RootLayout({
         <ErrorBoundary>
           <ThemeProvider>
             <FirebaseProvider>
-              {children}
+              <MotionProvider>{children}</MotionProvider>
               <Toaster
                 position="top-right"
                 richColors

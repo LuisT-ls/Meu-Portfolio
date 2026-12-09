@@ -257,7 +257,7 @@ export function Hero() {
                       type="button"
                       aria-pressed={isActive}
                       onClick={() => setActiveIntentId(intent.id)}
-                      className={`group rounded-2xl border p-4 text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas ${
+                      className={`group rounded-2xl border p-4 text-left transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas ${
                         isActive
                           ? 'border-brand/50 bg-brand/10 shadow-[0_0_0_1px_hsl(var(--brand)/0.12)]'
                           : 'border-line bg-surface/60 hover:border-line-strong hover:bg-surface'
@@ -279,14 +279,14 @@ export function Hero() {
             <motion.div variants={revealItem} className="mt-6 flex flex-col justify-center gap-3 sm:flex-row xl:justify-start">
               <Link
                 href={activeIntent.primaryHref}
-                className="group inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3.5 font-bold text-content-on-brand transition-all hover:bg-brand-hover hover:shadow-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+                className="group inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3.5 font-bold text-content-on-brand transition hover:bg-brand-hover hover:shadow-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas active:scale-[0.97]"
               >
                 {activeIntent.primaryLabel}
                 <i className="fas fa-arrow-right transition-transform group-hover:translate-x-1" aria-hidden="true" />
               </Link>
               <Link
                 href={activeIntent.secondaryHref}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-surface/70 px-6 py-3.5 font-bold text-content transition-all hover:border-brand/40 hover:bg-surface hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-surface/70 px-6 py-3.5 font-bold text-content transition hover:border-brand/40 hover:bg-surface hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:ring-offset-2 focus-visible:ring-offset-canvas active:scale-[0.97]"
               >
                 {activeIntent.secondaryLabel}
               </Link>
