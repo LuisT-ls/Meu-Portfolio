@@ -154,7 +154,7 @@ export function CurriculoViewer({ initialVariant = 'dev' }: { initialVariant?: C
 
             <div className="mt-8 max-w-xl">
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-content-muted">
-                Escolha a versão para esta oportunidade
+                Escolha a versão do currículo
               </p>
               <div
                 className="mt-3 grid gap-2 rounded-[1.25rem] border border-line bg-surface/60 p-1.5 sm:grid-cols-2"

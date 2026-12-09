@@ -2,7 +2,6 @@ import dynamic from 'next/dynamic'
 import { Header } from '@/components/header'
 import { Hero } from '@/components/hero'
 import { Sobre } from '@/components/sobre'
-import { Disponibilidade } from '@/components/disponibilidade'
 import { ScrollProgress } from '@/components/scroll-progress'
 import { Skeleton, SkeletonCard, SkeletonForm, SkeletonText } from '@/components/skeleton'
 
@@ -102,7 +101,6 @@ export default function Home() {
         <Experiencia />
         <Certificacoes />
         <Habilidades />
-        <Disponibilidade />
         <Contato />
       </main>
       <Footer />

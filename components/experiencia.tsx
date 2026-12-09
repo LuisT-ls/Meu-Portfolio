@@ -5,10 +5,85 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { staggerContainer, revealItem } from '@/lib/animations'
 import { SectionHeading } from '@/components/ui/section-heading'
 
-const experiencias = [
+type ExperienciaItem = {
+  titulo: string
+  empresa: string
+  rotulo: string
+  periodo: string
+  icon: string
+  responsabilidades: string[]
+  conquistas: string[]
+}
+
+const experiencias: ExperienciaItem[] = [
+  {
+    titulo: 'Desenvolvedor Full Stack Júnior',
+    empresa: 'MindTech',
+    rotulo: 'MindTech',
+    periodo: 'Nov/2026 – Presente',
+    icon: 'fas fa-laptop-code',
+    responsabilidades: [
+      'Desenvolvimento de funcionalidades full stack, do back-end à interface',
+      'Manutenção e evolução de sistemas em produção',
+      'Colaboração com o time de produto na definição e entrega de melhorias',
+    ],
+    conquistas: [],
+  },
+  {
+    titulo: 'Cofundador & CTO',
+    empresa: 'Histórico Acadêmico Online (HAO)',
+    rotulo: 'HAO',
+    periodo: 'Mai/2026 – Presente',
+    icon: 'fas fa-rocket',
+    responsabilidades: [
+      'Produto próprio de gestão acadêmica: notas, CR, carga horária e progresso até a formatura',
+      'Responsável pela arquitetura e pela stack técnica (Next.js, TypeScript, Tailwind CSS e Firebase)',
+      'Modelo de monetização freemium com assinaturas via Stripe',
+      'Testes automatizados (Jest e Playwright) rodando em CI/CD',
+      'Coordenação de colaborador, com revisão e testes de cada contribuição antes da implantação',
+    ],
+    conquistas: [
+      'Mais de 2.000 usuários cadastrados',
+      'Versões web e mobile',
+      'Produto em produção',
+    ],
+  },
+  {
+    titulo: 'Pesquisador de Iniciação Científica (PIBIC)',
+    empresa: 'Universidade Federal da Bahia (UFBA)',
+    rotulo: 'UFBA',
+    periodo: 'Em andamento',
+    icon: 'fas fa-flask',
+    responsabilidades: [
+      'Pesquisa sobre o uso de Gêmeos Digitais em Cidades Inteligentes Inclusivas',
+      'Desenvolvimento da plataforma GDII, com mapa georreferenciado de acessibilidade urbana para pessoas com deficiência',
+      'Conformidade com WCAG 2.1 AA e painel administrativo com controle de acesso (RBAC)',
+    ],
+    conquistas: [
+      'Acessibilidade urbana',
+      'Next.js, TypeScript e PostgreSQL',
+    ],
+  },
+  {
+    titulo: 'Desenvolvedor Web Freelancer',
+    empresa: 'Freelancer',
+    rotulo: 'Freelancer',
+    periodo: '2023 – Presente',
+    icon: 'fas fa-code',
+    responsabilidades: [
+      'Desenvolvimento de aplicações web full stack: SaaS, PWAs e sites institucionais',
+      'Front-end com Next.js, TypeScript e Tailwind CSS; back-end com PHP, Laravel e Filament',
+      'Banco de dados PostgreSQL, integração de APIs e autenticação',
+    ],
+    conquistas: [
+      'Mais de 6 aplicações entregues',
+      'Clientes de diferentes segmentos',
+    ],
+  },
   {
     titulo: 'Estagiário de Suporte Técnico',
     empresa: 'Instituto Recôncavo de Tecnologia',
+    rotulo: 'IRT',
     periodo: 'Nov/2021 – Nov/2023',
     icon: 'fas fa-server',
     responsabilidades: [
@@ -26,8 +101,27 @@ const experiencias = [
     ],
   },
   {
+    titulo: 'Técnico em Instalações',
+    empresa: 'ELITE SERVIÇOS',
+    rotulo: 'ELITE',
+    periodo: '2020 – 2021',
+    icon: 'fas fa-tools',
+    responsabilidades: [
+      'Instalações elétricas residenciais e comerciais',
+      'Implementação de sistemas de segurança',
+      'Configuração de redes e telefonia',
+      'Manutenção preventiva e corretiva',
+    ],
+    conquistas: [
+      'Mais de 100 instalações bem-sucedidas',
+      'Zero acidentes de trabalho',
+      'Implementação de checklist de segurança',
+    ],
+  },
+  {
     titulo: 'Instalador de Redes e CFTV IP',
     empresa: 'Luís Antonio Souza Teixeira (CNPJ)',
+    rotulo: 'Autônomo',
     periodo: 'Out/2019 – Mar/2020',
     icon: 'fas fa-network-wired',
     responsabilidades: [
@@ -41,23 +135,6 @@ const experiencias = [
       'Implementação de mais de 50 sistemas de CFTV',
       'Desenvolvimento de soluções personalizadas',
       'Taxa de satisfação do cliente de 95%',
-    ],
-  },
-  {
-    titulo: 'Técnico em Instalações',
-    empresa: 'ELITE SERVIÇOS',
-    periodo: '2020 – 2021',
-    icon: 'fas fa-tools',
-    responsabilidades: [
-      'Instalações elétricas residenciais e comerciais',
-      'Implementação de sistemas de segurança',
-      'Configuração de redes e telefonia',
-      'Manutenção preventiva e corretiva',
-    ],
-    conquistas: [
-      'Mais de 100 instalações bem-sucedidas',
-      'Zero acidentes de trabalho',
-      'Implementação de checklist de segurança',
     ],
   },
 ]
@@ -110,7 +187,7 @@ export function Experiencia() {
                     />
                   )}
                   <span className="relative block text-sm font-semibold leading-snug">
-                    {e.empresa.split(' ')[0]}
+                    {e.rotulo}
                   </span>
                   <span className="relative block text-xs text-content-muted mt-0.5 hidden md:block">
                     {e.periodo}
@@ -169,6 +246,7 @@ export function Experiencia() {
                 </motion.ul>
 
                 {/* Destaques */}
+                {exp.conquistas.length > 0 && (
                 <div className="pt-6 border-t border-line">
                   <h4 className="text-xs font-bold uppercase tracking-widest text-content-muted mb-3">
                     Destaques
@@ -184,6 +262,7 @@ export function Experiencia() {
                     ))}
                   </div>
                 </div>
+                )}
               </motion.div>
             </AnimatePresence>
           </div>
