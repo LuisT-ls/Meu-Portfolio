@@ -107,7 +107,7 @@ export function Contato() {
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <span className="inline-flex items-center gap-2 rounded-full border border-ok/20 bg-ok/10 px-3 py-1.5 text-[0.65rem] font-bold uppercase tracking-[0.16em] text-ok">
                     <span className="h-1.5 w-1.5 rounded-full bg-ok" />
-                    Disponível para conversar
+                    Fale comigo
                   </span>
                   <span className="text-xs text-content-muted">Resposta em até 1 dia útil</span>
                 </div>

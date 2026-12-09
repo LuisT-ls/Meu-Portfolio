@@ -26,8 +26,8 @@ export function Footer() {
               quality={90}
             />
             <p className="text-content-secondary">
-              Desenvolvedor Web e estudante de Ciência, Tecnologia e Inovação na
-              UFBA. Sempre em busca de aprendizado e inovação em tecnologia.
+              Desenvolvedor Full Stack, cofundador e CTO do HAO e graduado com
+              honras em Ciência, Tecnologia e Inovação pela UFBA.
             </p>
           </div>
           <div className="footer-section links">
@@ -37,9 +37,7 @@ export function Footer() {
                   { href: '/#sobre', label: 'Sobre mim' },
                   { href: '/#projetos', label: 'Projetos' },
                   { href: '/#habilidades', label: 'Habilidades' },
-                  { href: '/curriculo', label: 'Currículo' },
                   { href: '/#contato', label: 'Contato' },
-                { href: '/agendar', label: 'Agendar conversa' },
                 { href: '/privacy-policy', label: 'Privacidade' },
               ].map(({ href, label }) => (
                 <li key={href}>

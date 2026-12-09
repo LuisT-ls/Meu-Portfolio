@@ -13,6 +13,7 @@ const eslintConfig = defineConfig([
     '.vercel/**',
     'node_modules/**',
     'next-env.d.ts',
+    'public/pdf.worker.min.mjs',
   ]),
 ])
 

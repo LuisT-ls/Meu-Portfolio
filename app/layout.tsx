@@ -19,8 +19,8 @@ const outfit = Outfit({
 })
 
 export const metadata: Metadata = {
-  title: 'Luís Teixeira | Desenvolvedor Web & Especialista em Tecnologia',
-  description: 'Portfólio de Luís Teixeira | Desenvolvedor Web, admirador da tecnologia. Experiência em redes, Linux e soluções digitais. Estudante de CTI na UFBA.',
+  title: 'Luís Teixeira | Desenvolvedor Full Stack',
+  description: 'Portfólio de Luís Teixeira | Desenvolvedor Full Stack, cofundador e CTO do HAO e graduado com honras em Ciência, Tecnologia e Inovação pela UFBA.',
   keywords: ['Luís Teixeira', 'desenvolvedor web', 'frontend', 'backend', 'Linux', 'redes', 'projetos tecnológicos', 'UFBA', 'JavaScript', 'Node.js', 'full stack'],
   authors: [{ name: 'Luís Teixeira' }],
   robots: {
@@ -35,8 +35,8 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     url: 'https://luistls.vercel.app/',
-    title: 'Luís Teixeira | Desenvolvedor & Especialista em Tecnologia',
-    description: 'Conheça os projetos e habilidades de Luís Teixeira, desenvolvedor web e estudante de Ciência, Tecnologia e Inovação na UFBA. Especializado em criar soluções inovadoras em web, Linux e redes.',
+    title: 'Luís Teixeira | Desenvolvedor Full Stack',
+    description: 'Conheça os projetos e habilidades de Luís Teixeira, desenvolvedor full stack, cofundador e CTO do HAO e graduado em Ciência, Tecnologia e Inovação pela UFBA.',
     images: [
       {
         url: 'https://luistls.vercel.app/assets/img/Logo/header-logo.svg',
@@ -52,8 +52,8 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     site: '@luistls_',
     creator: '@luistls_',
-    title: 'Luís Teixeira | Desenvolvedor & Especialista em Tecnologia',
-    description: 'Conheça os projetos e habilidades de Luís Teixeira, desenvolvedor web e estudante de Ciência, Tecnologia e Inovação na UFBA. Especializado em criar soluções inovadoras em web, Linux e redes.',
+    title: 'Luís Teixeira | Desenvolvedor Full Stack',
+    description: 'Conheça os projetos e habilidades de Luís Teixeira, desenvolvedor full stack, cofundador e CTO do HAO e graduado em Ciência, Tecnologia e Inovação pela UFBA.',
     images: ['https://luistls.vercel.app/assets/img/Logo/header-logo.svg'],
   },
   alternates: {
@@ -111,8 +111,8 @@ export default function RootLayout({
               '@context': 'https://schema.org',
               '@type': 'Person',
               name: 'Luís Teixeira',
-              jobTitle: 'Desenvolvedor Web',
-              description: 'Desenvolvedor Web e estudante de Ciência, Tecnologia e Inovação na UFBA. Especializado em criar soluções inovadoras em web, Linux e redes.',
+              jobTitle: 'Desenvolvedor Full Stack',
+              description: 'Desenvolvedor Full Stack, cofundador e CTO do HAO e graduado com honras em Ciência, Tecnologia e Inovação pela UFBA.',
               url: 'https://luistls.vercel.app',
               image: 'https://luistls.vercel.app/assets/img/Logo/header-logo.svg',
               sameAs: [

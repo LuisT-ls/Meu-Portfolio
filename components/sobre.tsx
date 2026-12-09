@@ -24,24 +24,40 @@ export function Sobre() {
           <motion.div variants={revealItem} className="space-y-8">
             <div className="space-y-6 text-lg leading-relaxed text-content-secondary">
               <p>
-                Sou um estudante dedicado do curso de graduação Interdisciplinar
-                em Ciência, Tecnologia e Inovação na Universidade Federal da
-                Bahia, apaixonado por tecnologia e inovação. Com mais de 4 anos
-                de experiência em suporte técnico e desenvolvimento de sistemas,
-                busco constantemente aprender e aplicar novos conhecimentos em
-                projetos desafiadores.
+                Sou desenvolvedor full stack júnior na{' '}
+                <a
+                  href="https://onehealth.tec.br/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-brand hover:underline"
+                >
+                  MindTech
+                </a>{' '}
+                e cofundador e CTO do{' '}
+                <a
+                  href="https://historicoacademico.com.br"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-brand hover:underline"
+                >
+                  Histórico Acadêmico Online (HAO)
+                </a>
+                , uma plataforma de gestão acadêmica com mais de 2.000 usuários.
+                Sou graduado com honras em Ciência, Tecnologia e Inovação pela
+                UFBA, onde também atuo como pesquisador PIBIC em cidades
+                inteligentes inclusivas.
               </p>
               <p>
-                Minha jornada na tecnologia começou com suporte técnico e no
-                momento se encontra em desenvolvimento web. Tenho experiência em
-                tecnologias como JavaScript, React, e sistemas Linux, além de
-                conhecimentos em redes e segurança da informação.
+                Comecei na tecnologia pelo suporte técnico e pela
+                infraestrutura de redes, o que me deu uma base sólida em Linux,
+                servidores e resolução de problemas. Hoje construo aplicações
+                web e mobile de ponta a ponta, do banco de dados à interface.
               </p>
               <p>
-                Atualmente, foco meus estudos em desenvolvimento web moderno,
-                arquitetura de software e DevOps, além de aprofundar meus
-                conhecimentos em inteligência artificial, incluindo engenharia
-                de prompt, machine learning e aplicações práticas de IA.
+                No HAO, cuido da arquitetura, do modelo de assinaturas e da
+                qualidade do produto, com testes automatizados rodando em CI/CD.
+                Gosto de transformar ideias em produtos reais, que as pessoas
+                usam no dia a dia.
               </p>
             </div>
 
@@ -52,12 +68,12 @@ export function Sobre() {
               </h3>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {[
-                  { icon: 'fa-graduation-cap', text: 'Graduando em CTI na UFBA' },
-                  { icon: 'fa-laptop-code', text: 'Desenvolvedor Web' },
-                  { icon: 'fa-tools', text: 'Analista em Suporte' },
-                  { icon: 'fa-chart-line', text: 'Média Acadêmica 8.2' },
-                  { icon: 'fa-book', text: 'Aprendizado Contínuo' },
-                  { icon: 'fa-microchip', text: 'Estusiasta de IA' },
+                  { icon: 'fa-graduation-cap', text: 'Graduado com Honras em CTI — UFBA' },
+                  { icon: 'fa-laptop-code', text: 'Desenvolvedor Full Stack' },
+                  { icon: 'fa-rocket', text: 'Cofundador e CTO do HAO' },
+                  { icon: 'fa-users', text: '+2.000 usuários no HAO' },
+                  { icon: 'fa-flask', text: 'Pesquisador PIBIC na UFBA' },
+                  { icon: 'fa-microchip', text: 'Entusiasta de IA' },
                 ].map((item, i) => (
                   <motion.li
                     key={i}

@@ -148,16 +148,6 @@ export function Header() {
 
           {/* Actions */}
           <div className="flex items-center gap-1.5">
-            {/* Currículo */}
-            <Link
-              href="/curriculo"
-              aria-label="Ver currículo"
-              className="hidden xl:flex items-center gap-2 px-4 py-2 bg-brand text-content-on-brand rounded-full text-sm font-semibold hover:bg-brand-hover hover:shadow-lg hover:shadow-brand/20 transition-all duration-200"
-            >
-              <i className="fas fa-file-lines text-xs" aria-hidden="true"></i>
-              Currículo
-            </Link>
-
             {/* GitHub */}
             <a
               href="https://github.com/LuisT-ls"
@@ -255,17 +245,6 @@ export function Header() {
                 )
               })}
             </ul>
-            <div className="p-3 pt-0">
-              <Link
-                href="/curriculo"
-                onClick={handleLinkClick}
-                aria-label="Ver currículo"
-                className="flex items-center justify-center gap-2 w-full px-4 py-3 bg-brand text-content-on-brand rounded-xl font-semibold text-sm hover:bg-brand-hover transition-colors"
-              >
-                <i className="fas fa-file-lines text-xs" aria-hidden="true"></i>
-                Ver Currículo
-              </Link>
-            </div>
           </motion.div>
         )}
       </AnimatePresence>

@@ -26,12 +26,12 @@ type HeroIntent = {
 const heroIntents: [HeroIntent, HeroIntent, HeroIntent] = [
   {
     id: 'contract',
-    label: 'Quero contratar',
+    label: 'Quero conversar',
     eyebrow: 'Do briefing ao produto',
     highlight: 'que resolve de verdade.',
     description:
       'Junto contexto, experiência e engenharia para transformar uma ideia importante em uma entrega clara, segura e pronta para evoluir.',
-    primaryLabel: 'Falar sobre um projeto',
+    primaryLabel: 'Entrar em contato',
     primaryHref: '#contato',
     secondaryLabel: 'Como eu trabalho',
     secondaryHref: '#sobre',
@@ -68,15 +68,15 @@ const heroIntents: [HeroIntent, HeroIntent, HeroIntent] = [
   },
   {
     id: 'recruiter',
-    label: 'Sou recrutador',
+    label: 'Quero ver a trajetória',
     eyebrow: 'Visão ponta a ponta',
     highlight: 'que aguenta crescer.',
     description:
       'Uma visão de engenharia de produto que combina autonomia, colaboração e cuidado com a base técnica.',
     primaryLabel: 'Ver experiência',
     primaryHref: '#experiencia',
-    secondaryLabel: 'Ver currículo',
-    secondaryHref: '/curriculo',
+    secondaryLabel: 'Ver habilidades',
+    secondaryHref: '#habilidades',
     panelLabel: 'ENGENHARIA FULL-STACK',
     panelTitle: 'Visão ampla, execução cuidadosa.',
     panelDescription:
@@ -112,7 +112,7 @@ function StudioCanvas({ intent, reduceMotion }: { intent: HeroIntent; reduceMoti
             <span>Luís / Product studio</span>
             <span className="flex items-center gap-2 text-ok">
               <span className="h-1.5 w-1.5 rounded-full bg-ok" aria-hidden="true" />
-              disponível
+              em produção
             </span>
           </div>
 
@@ -217,9 +217,9 @@ export function Hero() {
         >
           <div className="max-w-3xl text-center xl:text-left">
             <motion.div variants={revealItem} className="flex items-center justify-center gap-3 text-sm font-semibold text-content-secondary xl:justify-start">
-              <span className="flex items-center gap-2 text-ok">
-                <span className="h-2 w-2 rounded-full bg-ok shadow-[0_0_0_4px_hsl(var(--ok)/0.12)]" aria-hidden="true" />
-                Disponível para novos desafios
+              <span className="flex items-center gap-2 text-brand">
+                <span className="h-2 w-2 rounded-full bg-brand shadow-[0_0_0_4px_hsl(var(--brand)/0.12)]" aria-hidden="true" />
+                Desenvolvedor Full Stack
               </span>
               <span className="hidden text-content-muted sm:inline" aria-hidden="true">/</span>
               <span className="hidden font-mono text-xs text-content-muted sm:inline">LUÍS TEIXEIRA</span>
